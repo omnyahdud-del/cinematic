@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سينماتيك | تسجيل الدخول</title>
+<meta name="claude:search" content="صفحة تسجيل دخول عربية تجريبية لموقع أفلام ومسلسلات اسمه سينماتيك. الدخول برقم الموبايل أو البريد، مع أزرار جوجل وفيسبوك.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef0f7;--card:#fff;--ink:#171a2b;--mute:#5b6078;--line:#cfd3e3;--gold:#f2b53a;--curtain:#7a1634;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#10132a;--card:#191d3a;--ink:#f3f1ff;--mute:#a9adca;--line:#383d66}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#10132a;--card:#191d3a;--ink:#f3f1ff;--mute:#a9adca;--line:#383d66}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,Tahoma,sans-serif}
+main{max-width:420px;margin:0 auto;padding:20px 16px}
+.card{background:var(--card);border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+header{background:repeating-linear-gradient(90deg,#7a1634 0 28px,#63102a 28px 44px);color:#fff;text-align:center;padding:28px 16px 30px;border-bottom:6px dotted var(--gold)}
+h1{margin:0;font-size:2.4rem;font-weight:800;color:var(--gold)}
+header p{margin:0}
+.body{padding:22px}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+button,input{font:inherit;width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:0 14px}
+button{cursor:pointer;font-weight:600}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input{direction:ltr;text-align:right}
+#peek{display:block;margin:0 auto 16px;width:auto}
+#peek[hidden]{display:none}
+.link{border:0;text-decoration:underline;margin-top:14px}
+.go{background:var(--gold);border:0;color:#231500;margin-top:18px}
+.msg{min-height:1.6em;margin:10px 0;font-size:.9rem;text-align:center}
+.or{text-align:center;color:var(--mute);margin:4px 0 12px}
+.social{display:grid;gap:10px}
+.social b{display:inline-block;width:1.6em;color:#4285f4}
+.social .fb b{color:#1877f2}
+#app{max-width:720px;margin:0 auto;padding:12px 16px 90px}
+#app h2{font-size:1.1rem;margin:20px 0 8px}
+#q{direction:rtl}
+.row{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}
+.p{flex:0 0 120px;height:170px;border:0;width:120px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:10px;text-align:right;line-height:1.3}
+.p small{opacity:.85}
+.hero{background:#63102a;color:#fff;border-radius:16px;padding:60px 16px 16px;margin-top:12px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{border:0}
+nav [aria-current="page"]{background:var(--gold);color:#231500}
+</style>
+</head>
+<body>
+<main><div class="card">
+<header><h1>سينماتيك</h1><p>أفلامك ومسلسلاتك في مكان واحد</p></header>
+<div class="body">
+<form id="f" novalidate>
+<div class="su" hidden><label for="nm">الاسم</label><input id="nm" dir="auto" style="direction:rtl" autocomplete="name"></div>
+<label for="id" id="l">البريد الإلكتروني</label>
+<input id="id" type="email" placeholder="name@example.com" autocomplete="email">
+<label for="pw">كلمة السر</label>
+<input id="pw" type="password" autocomplete="off">
+<div class="su" hidden><label for="pw2">تأكيد كلمة السر</label><input id="pw2" type="password" autocomplete="off"></div>
+<button class="go" id="go">تسجيل الدخول</button>
+</form>
+<p class="msg" id="m" role="status"></p>
+<button type="button" class="link" id="fp">نسيت كلمة السر؟</button>
+<p class="or">أو</p>
+<div class="social">
+<button type="button" data-s="جوجل"><b>G</b> المتابعة باستخدام جوجل</button>
+</div>
+<button type="button" class="link" id="sw">ليس لدي حساب؟ إنشاء حساب</button>
+</div></div></main>
+<section id="app" hidden>
+<input id="q" type="search" placeholder="ابحث عن فيلم أو مسلسل" aria-label="بحث">
+<div id="list"></div>
+<p class="msg" id="am" role="status"></p>
+<nav><button data-t="home">الرئيسية</button><button data-t="فيلم">أفلام</button><button data-t="مسلسل">مسلسلات</button><button data-t="fav">مفضلتي</button><button data-t="me">حسابي</button></nav>
+</section>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendEmailVerification,sendPasswordResetEmail,updateProfile,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+const auth=getAuth(initializeApp({apiKey:"AIzaSyALKOcrTtiPGJ_Lk9YevYRumRX2JHcfx-U",authDomain:"cinematic-84170.firebaseapp.com",projectId:"cinematic-84170",storageBucket:"cinematic-84170.firebasestorage.app",messagingSenderId:"264538967039",appId:"1:264538967039:web:070e03a9240c818ca2b5ca"}));
+auth.languageCode='ar';
+const $=i=>document.getElementById(i);let signup=false,busy=false;
+const say=t=>$('m').textContent=t;
+const err=e=>say({'auth/email-already-in-use':'الإيميل ده متسجل قبل كده','auth/invalid-credential':'الإيميل أو كلمة السر غلط','auth/invalid-email':'اكتب إيميل صحيح','auth/weak-password':'كلمة السر ضعيفة','auth/unauthorized-domain':'ضيف رابط موقعك في Authorized domains','auth/operation-not-allowed':'فعّل طريقة الدخول دي في Firebase','auth/popup-blocked':'المتصفح منع نافذة جوجل، اسمح بيها','auth/too-many-requests':'محاولات كتير، استنى شوية'}[e.code]||'حصلت مشكلة: '+e.code);
+const items=[['ليل القاهرة','فيلم','#7a1634'],['آخر محطة','فيلم','#1f4e79'],['بيت العيلة','مسلسل','#2f6b4f'],['شفرة النيل','مسلسل','#6b3fa0'],['صيف إسكندرية','فيلم','#9a5b12'],['حكايات الحارة','مسلسل','#8a2f2f']];
+const favs=new Set();let tab='home';
+const card=([n,t,c])=>`<button class="p" style="background:${c}" data-n="${n}"><b>${favs.has(n)?'★ ':''}${n}</b><small>${t}</small></button>`;
+const sec=(h,a)=>`<h2>${h}</h2><div class="row">${a.map(card).join('')||'لسه مفيش حاجة هنا'}</div>`;
+function draw(){const s=$('q').value.trim();let h;
+if(s)h=sec('نتائج البحث',items.filter(i=>i[0].includes(s)));
+else if(tab==='home')h='<div class="hero"><h2>ليل القاهرة</h2>فيلم الأسبوع (محتوى تجريبي)</div>'+sec('كمل المشاهدة',items.slice(2,4))+sec('الأكثر مشاهدة',items.slice().reverse())+sec('أحدث الأفلام',items.filter(i=>i[1]==='فيلم'))+sec('مسلسلات',items.filter(i=>i[1]==='مسلسل'));
+else if(tab==='fav')h=sec('مفضلتي',items.filter(i=>favs.has(i[0])));
+else if(tab==='me')h='<h2>حسابي</h2><p>'+(auth.currentUser?.email||'').replace(/</g,'&lt;')+'</p><button id="out">تسجيل الخروج</button>';
+else h=sec(tab==='فيلم'?'الأفلام':'المسلسلات',items.filter(i=>i[1]===tab));
+$('list').innerHTML=h;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.t===tab?'page':'false'))}
+function show(on){document.querySelector('main').hidden=on;$('app').hidden=!on;scrollTo(0,0)}
+function enter(){tab='home';$('am').textContent='دوس على أي عمل تضيفه للمفضلة أو تشيله';show(true);draw()}
+$('q').oninput=draw;
+$('app').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.t){tab=d.t;$('q').value=''}else if(d.n){favs.has(d.n)?favs.delete(d.n):favs.add(d.n)}else if(b.id==='out'){signOut(auth);return}draw()};
+
+$('sw').onclick=()=>{signup=!signup;document.querySelectorAll('.su').forEach(d=>d.hidden=!signup);$('go').textContent=signup?'إنشاء حساب':'تسجيل الدخول';$('sw').textContent=signup?'عندي حساب بالفعل، تسجيل الدخول':'ليس لدي حساب؟ إنشاء حساب';$('pw').value=$('pw2').value='';say('')};
+$('f').onsubmit=async e=>{e.preventDefault();const m=$('id').value.trim(),p=$('pw').value;
+if(!m||!p)return say('اكتب الإيميل وكلمة السر');
+if(signup&&(!$('nm').value.trim()||p.length<8||p!==$('pw2').value))return say('اكتب اسمك، وكلمة سر 8 حروف على الأقل ومتطابقة');
+busy=true;say('لحظة...');
+try{if(signup){const {user}=await createUserWithEmailAndPassword(auth,m,p);await updateProfile(user,{displayName:$('nm').value.trim()});await sendEmailVerification(user);await signOut(auth);$('sw').click();say('بعتنالك لينك تأكيد على الإيميل، دوس عليه وبعدين سجل دخول')}
+else{const {user}=await signInWithEmailAndPassword(auth,m,p);if(user.emailVerified)enter();else{await sendEmailVerification(user);await signOut(auth);say('أكد إيميلك الأول، بعتنالك لينك تاني')}}}catch(x){err(x)}busy=false};
+document.querySelector('[data-s]').onclick=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(err);
+$('fp').onclick=()=>{const m=$('id').value.trim();if(!m)return say('اكتب إيميلك الأول');sendPasswordResetEmail(auth,m).then(()=>say('لو الإيميل متسجل هيوصلك لينك لتغيير كلمة السر')).catch(err)};
+onAuthStateChanged(auth,u=>{if(u&&u.emailVerified&&!busy)enter();else if(!u){show(false);$('pw').value=''}});
+</script>
+</body>
+</html>
